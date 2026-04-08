@@ -4,8 +4,11 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gitflowy/presentation/providers/repository_providers.dart';
-import 'package:gitflowy/presentation/screens/dashboard_screen.dart';
 
+/// Legacy screen for initial repository selection.
+///
+/// Now superseded by the workspace menu bar, but kept for
+/// potential standalone use or deep-linking.
 class RepositorySelectorScreen extends ConsumerWidget {
   const RepositorySelectorScreen({super.key});
 
@@ -69,7 +72,6 @@ class RepositorySelectorScreen extends ConsumerWidget {
 
     if (result == null || !context.mounted) return;
 
-    // Check if the selected folder contains a .git directory
     final gitDir = Directory('$result/.git');
     if (!gitDir.existsSync()) {
       if (!context.mounted) return;
@@ -86,12 +88,6 @@ class RepositorySelectorScreen extends ConsumerWidget {
       return;
     }
 
-    // Set the repository path and navigate to the dashboard
-    ref.read(repositoryPathProvider.notifier).state = result;
-
-    if (!context.mounted) return;
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => const DashboardScreen()),
-    );
+    ref.read(workspaceProvider.notifier).addRepository(result);
   }
 }

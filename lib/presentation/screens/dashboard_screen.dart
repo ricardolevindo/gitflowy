@@ -3,67 +3,57 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gitflowy/application/pull_repository_safely.dart';
 import 'package:gitflowy/domain/entities/git_status.dart';
 import 'package:gitflowy/presentation/providers/repository_providers.dart';
-import 'package:gitflowy/presentation/screens/diff_viewer_screen.dart';
-import 'package:gitflowy/presentation/screens/incoming_commits_screen.dart';
-import 'package:gitflowy/presentation/screens/repository_selector_screen.dart';
 import 'package:gitflowy/presentation/widgets/action_button.dart';
 import 'package:gitflowy/presentation/widgets/file_change_list_tile.dart';
 import 'package:gitflowy/presentation/widgets/status_card.dart';
 
-class DashboardScreen extends ConsumerStatefulWidget {
-  const DashboardScreen({super.key});
+/// The dashboard panel shown in the main content area.
+///
+/// No longer has its own Scaffold — it's embedded inside [MainShell].
+class DashboardPanel extends ConsumerStatefulWidget {
+  const DashboardPanel({super.key});
 
   @override
-  ConsumerState<DashboardScreen> createState() => _DashboardScreenState();
+  ConsumerState<DashboardPanel> createState() => _DashboardPanelState();
 }
 
-class _DashboardScreenState extends ConsumerState<DashboardScreen> {
+class _DashboardPanelState extends ConsumerState<DashboardPanel> {
   bool _isFetching = false;
   bool _isPulling = false;
 
   @override
   Widget build(BuildContext context) {
     final statusAsync = ref.watch(statusProvider);
+    final hasRepo = ref.watch(selectedRepositoryPathProvider) != null;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('GitFlowy'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.folder_open_outlined),
-            tooltip: 'Change repository',
-            onPressed: () {
-              Navigator.of(context).pushReplacement(
-                MaterialPageRoute(
-                  builder: (_) => const RepositorySelectorScreen(),
-                ),
-              );
-            },
-          ),
-          IconButton(
-            icon: const Icon(Icons.refresh),
-            tooltip: 'Refresh status',
-            onPressed: () => ref.invalidate(statusProvider),
-          ),
-          const SizedBox(width: 8),
-        ],
+    if (!hasRepo) {
+      return _NoRepoView();
+    }
+
+    return statusAsync.when(
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (error, _) => _ErrorView(
+        message: error.toString(),
+        onRetry: () => ref.invalidate(statusProvider),
       ),
-      body: statusAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, _) => _ErrorView(
-          message: error.toString(),
-          onRetry: () => ref.invalidate(statusProvider),
-        ),
-        data: (status) => _DashboardContent(
+      data: (status) {
+        if (status == null) return _NoRepoView();
+        return _DashboardContent(
           status: status,
           isFetching: _isFetching,
           isPulling: _isPulling,
           onFetch: _handleFetch,
           onPull: _handlePull,
-          onViewChanges: () => _navigateToDiff(context),
-          onViewIncoming: () => _navigateToIncoming(context),
-        ),
-      ),
+          onViewChanges: () {
+            ref.read(activePanelProvider.notifier).state =
+                ContentPanel.diffViewer;
+          },
+          onViewIncoming: () {
+            ref.read(activePanelProvider.notifier).state =
+                ContentPanel.incomingCommits;
+          },
+        );
+      },
     );
   }
 
@@ -72,7 +62,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     try {
       final fetch = ref.read(fetchActionProvider);
       final result = await fetch();
-      if (!mounted) return;
+      if (!mounted || result == null) return;
       result.when(
         success: (_) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -102,7 +92,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     try {
       final pull = ref.read(pullActionProvider);
       final result = await pull();
-      if (!mounted) return;
+      if (!mounted || result == null) return;
       result.when(
         success: (outcome) {
           _showPullOutcome(outcome);
@@ -135,16 +125,35 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
       ),
     );
   }
+}
 
-  void _navigateToDiff(BuildContext context) {
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => const DiffViewerScreen()),
-    );
-  }
-
-  void _navigateToIncoming(BuildContext context) {
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => const IncomingCommitsScreen()),
+class _NoRepoView extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            Icons.folder_open_outlined,
+            size: 64,
+            color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.5),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            'No repository selected',
+            style: theme.textTheme.titleMedium,
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Add a repository from the File menu to get started.',
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

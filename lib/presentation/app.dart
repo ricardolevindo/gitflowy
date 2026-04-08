@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:gitflowy/presentation/screens/repository_selector_screen.dart';
+import 'package:gitflowy/presentation/screens/home_screen.dart';
 import 'package:gitflowy/presentation/theme/app_theme.dart';
 
 class GitFlowyApp extends StatelessWidget {
@@ -13,7 +13,7 @@ class GitFlowyApp extends StatelessWidget {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: ThemeMode.system,
-      home: const RepositorySelectorScreen(),
+      home: const HomeScreen(),
     );
   }
 }
