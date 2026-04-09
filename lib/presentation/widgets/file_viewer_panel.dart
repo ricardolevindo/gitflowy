@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:gitflowy/l10n/generated/app_localizations.dart';
 import 'package:gitflowy/presentation/providers/repository_providers.dart';
 
 /// Displays the content of a selected file with basic syntax display.
@@ -23,7 +24,7 @@ class FileViewerPanel extends ConsumerWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              'Select a file to view',
+              AppLocalizations.of(context).messageSelectFileToView,
               style: theme.textTheme.bodyLarge?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gitflowy/application/pull_repository_safely.dart';
 import 'package:gitflowy/domain/entities/git_status.dart';
+import 'package:gitflowy/l10n/generated/app_localizations.dart';
 import 'package:gitflowy/presentation/providers/repository_providers.dart';
 import 'package:gitflowy/presentation/widgets/action_button.dart';
 import 'package:gitflowy/presentation/widgets/file_change_list_tile.dart';
@@ -66,8 +67,8 @@ class _DashboardPanelState extends ConsumerState<DashboardPanel> {
       result.when(
         success: (_) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Successfully checked for updates.'),
+            SnackBar(
+              content: Text(AppLocalizations.of(context).messageSuccessfullyCheckedForUpdates),
               behavior: SnackBarBehavior.floating,
             ),
           );
@@ -142,12 +143,12 @@ class _NoRepoView extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           Text(
-            'No repository selected',
+            AppLocalizations.of(context).messageNoRepositorySelected,
             style: theme.textTheme.titleMedium,
           ),
           const SizedBox(height: 8),
           Text(
-            'Add a repository from the File menu to get started.',
+            AppLocalizations.of(context).messageAddRepositoryHint,
             style: theme.textTheme.bodyMedium?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
@@ -218,7 +219,7 @@ class _BranchAndSyncCard extends StatelessWidget {
     final theme = Theme.of(context);
 
     return StatusCard(
-      title: 'Repository',
+      title: AppLocalizations.of(context).labelRepository,
       icon: Icons.folder_outlined,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -232,7 +233,7 @@ class _BranchAndSyncCard extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Text(
-                'Branch: ${status.currentBranch.value}',
+                AppLocalizations.of(context).labelBranch(status.currentBranch.value),
                 style: theme.textTheme.bodyLarge?.copyWith(
                   fontWeight: FontWeight.w600,
                 ),
@@ -263,7 +264,7 @@ class _SyncStatusBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    final (icon, color, text) = _computeDisplay();
+    final (icon, color, text) = _computeDisplay(context);
 
     return Row(
       children: [
@@ -279,12 +280,12 @@ class _SyncStatusBadge extends StatelessWidget {
     );
   }
 
-  (IconData, Color, String) _computeDisplay() {
+  (IconData, Color, String) _computeDisplay(BuildContext context) {
     if (status.hasConflicts) {
       return (
         Icons.error_outline,
         Colors.red.shade700,
-        'Conflicts detected — please resolve before continuing',
+        AppLocalizations.of(context).messageConflictsDetected,
       );
     }
     if (status.isDiverged) {
@@ -342,13 +343,13 @@ class _ActionsRow extends StatelessWidget {
       runSpacing: 8,
       children: [
         ActionButton(
-          label: 'Check for Updates',
+          label: AppLocalizations.of(context).buttonCheckForUpdates,
           icon: Icons.cloud_download_outlined,
           onPressed: onFetch,
           isLoading: isFetching,
         ),
         ActionButton(
-          label: 'Sync Changes',
+          label: AppLocalizations.of(context).buttonSyncChanges,
           icon: Icons.sync,
           onPressed: onPull,
           isLoading: isPulling,
@@ -356,15 +357,15 @@ class _ActionsRow extends StatelessWidget {
         OutlinedButton.icon(
           onPressed: onViewChanges,
           icon: const Icon(Icons.difference_outlined),
-          label: const Text('View Changes'),
+          label: Text(AppLocalizations.of(context).buttonViewChanges),
         ),
         OutlinedButton.icon(
           onPressed: status.isBehind ? onViewIncoming : null,
           icon: const Icon(Icons.list_alt),
           label: Text(
             status.isBehind
-                ? 'Incoming Updates (${status.behindCount})'
-                : 'No Incoming Updates',
+                ? AppLocalizations.of(context).labelIncomingUpdatesCount(status.behindCount)
+                : AppLocalizations.of(context).labelNoIncomingUpdates,
           ),
         ),
       ],
@@ -387,10 +388,10 @@ class _WorkingTreeCard extends StatelessWidget {
     ];
 
     return StatusCard(
-      title: 'Changed Files',
+      title: AppLocalizations.of(context).labelChangedFiles,
       icon: Icons.insert_drive_file_outlined,
       trailing: Text(
-        '${allChanges.length} file(s)',
+        AppLocalizations.of(context).fileCount(allChanges.length),
         style: Theme.of(context).textTheme.labelMedium?.copyWith(
           color: Theme.of(context).colorScheme.onSurfaceVariant,
         ),
@@ -427,7 +428,7 @@ class _ErrorView extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              'Something went wrong',
+              AppLocalizations.of(context).messageSomethingWentWrong,
               style: theme.textTheme.titleMedium,
             ),
             const SizedBox(height: 8),
@@ -442,7 +443,7 @@ class _ErrorView extends StatelessWidget {
             FilledButton.icon(
               onPressed: onRetry,
               icon: const Icon(Icons.refresh),
-              label: const Text('Try Again'),
+              label: Text(AppLocalizations.of(context).buttonTryAgain),
             ),
           ],
         ),

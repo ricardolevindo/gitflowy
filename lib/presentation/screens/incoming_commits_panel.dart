@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:gitflowy/l10n/generated/app_localizations.dart';
 import 'package:gitflowy/presentation/providers/repository_providers.dart';
 import 'package:gitflowy/presentation/widgets/commit_list_tile.dart';
 
@@ -27,12 +28,12 @@ class IncomingCommitsPanel extends ConsumerWidget {
             children: [
               const Icon(Icons.list_alt, size: 18),
               const SizedBox(width: 8),
-              Text('Incoming Updates',
+              Text(AppLocalizations.of(context).labelIncomingUpdates,
                   style: theme.textTheme.titleSmall),
               const Spacer(),
               IconButton(
                 icon: const Icon(Icons.close, size: 18),
-                tooltip: 'Back to Dashboard',
+                tooltip: AppLocalizations.of(context).tooltipBackToDashboard,
                 onPressed: () => ref.read(activePanelProvider.notifier).state =
                     ContentPanel.dashboard,
                 padding: EdgeInsets.zero,
@@ -61,7 +62,7 @@ class IncomingCommitsPanel extends ConsumerWidget {
                       onPressed: () =>
                           ref.invalidate(incomingCommitsProvider),
                       icon: const Icon(Icons.refresh),
-                      label: const Text('Try Again'),
+                      label: Text(AppLocalizations.of(context).buttonTryAgain),
                     ),
                   ],
                 ),
@@ -76,11 +77,11 @@ class IncomingCommitsPanel extends ConsumerWidget {
                       Icon(Icons.check_circle_outline,
                           size: 48, color: Colors.green.shade700),
                       const SizedBox(height: 16),
-                      Text('No incoming updates',
+                      Text(AppLocalizations.of(context).messageNoIncomingUpdates,
                           style: theme.textTheme.titleMedium),
                       const SizedBox(height: 8),
                       Text(
-                        'Your branch is up to date with the remote.',
+                        AppLocalizations.of(context).messageBranchUpToDate,
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
@@ -103,7 +104,7 @@ class IncomingCommitsPanel extends ConsumerWidget {
                         return Padding(
                           padding: const EdgeInsets.only(bottom: 8),
                           child: Text(
-                            '${commits.length} update(s) available from the remote',
+                            AppLocalizations.of(context).updatesAvailableCount(commits.length),
                             style: theme.textTheme.bodySmall?.copyWith(
                               color:
                                   theme.colorScheme.onSurfaceVariant,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gitflowy/domain/entities/diff_result.dart';
+import 'package:gitflowy/l10n/generated/app_localizations.dart';
 import 'package:gitflowy/presentation/theme/app_theme.dart';
 
 /// Renders a unified diff view for a single file.
@@ -17,7 +18,7 @@ class DiffView extends StatelessWidget {
       return Padding(
         padding: const EdgeInsets.all(16),
         child: Text(
-          'Binary file — cannot display changes',
+          AppLocalizations.of(context).messageBinaryFile,
           style: theme.textTheme.bodyMedium?.copyWith(
             fontStyle: FontStyle.italic,
             color: theme.colorScheme.onSurfaceVariant,

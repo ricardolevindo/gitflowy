@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:gitflowy/l10n/generated/app_localizations.dart';
 import 'package:gitflowy/presentation/providers/repository_providers.dart';
 import 'package:gitflowy/presentation/widgets/app_menu_bar.dart';
 import 'package:gitflowy/presentation/widgets/file_explorer.dart';
@@ -62,7 +63,7 @@ class MainShell extends ConsumerWidget {
                           child: Padding(
                             padding: const EdgeInsets.all(16),
                             child: Text(
-                              'Add a repository to get started',
+                              AppLocalizations.of(context).messageAddRepositoryToStart,
                               textAlign: TextAlign.center,
                               style: theme.textTheme.bodySmall?.copyWith(
                                 color: theme.colorScheme.onSurfaceVariant,
@@ -127,14 +128,14 @@ class _StatusBar extends StatelessWidget {
             ],
           ] else
             Text(
-              'No repository selected',
+              AppLocalizations.of(context).messageNoRepositorySelected,
               style: theme.textTheme.labelSmall?.copyWith(
                 color: theme.colorScheme.onPrimary,
               ),
             ),
           const Spacer(),
           Text(
-            'GitFlowy',
+            AppLocalizations.of(context).appTitle,
             style: theme.textTheme.labelSmall?.copyWith(
               color: theme.colorScheme.onPrimary.withValues(alpha: 0.7),
             ),

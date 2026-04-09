@@ -1,0 +1,229 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "GitFlowy",
+  "@appTitle": { "description": "Application title shown in title bar and about dialog" },
+
+  "appDescription": "A simple and safe Git desktop client for developers who want clarity without complexity.",
+  "@appDescription": { "description": "Application description in the about dialog" },
+
+  "appVersion": "1.1.0",
+  "@appVersion": { "description": "Application version string" },
+
+  "menuFile": "File",
+  "@menuFile": { "description": "File menu label" },
+
+  "menuRepository": "Repository",
+  "@menuRepository": { "description": "Repository menu label" },
+
+  "menuView": "View",
+  "@menuView": { "description": "View menu label" },
+
+  "menuHelp": "Help",
+  "@menuHelp": { "description": "Help menu label" },
+
+  "menuAddRepository": "Add Repository",
+  "@menuAddRepository": { "description": "Menu item to add a new repository" },
+
+  "menuRemoveRepository": "Remove Repository",
+  "@menuRemoveRepository": { "description": "Menu item to remove a repository" },
+
+  "menuExit": "Exit",
+  "@menuExit": { "description": "Menu item to exit the application" },
+
+  "menuFetch": "Fetch",
+  "@menuFetch": { "description": "Menu item to fetch from remote" },
+
+  "menuPullSafePull": "Pull (Safe Pull)",
+  "@menuPullSafePull": { "description": "Menu item to perform a safe pull" },
+
+  "menuRefresh": "Refresh",
+  "@menuRefresh": { "description": "Menu item to refresh repository state" },
+
+  "menuToggleExplorer": "Toggle Explorer",
+  "@menuToggleExplorer": { "description": "Menu item to toggle the file explorer sidebar" },
+
+  "menuToggleChanges": "Toggle Changes",
+  "@menuToggleChanges": { "description": "Menu item to toggle the changes panel" },
+
+  "menuLanguage": "Language",
+  "@menuLanguage": { "description": "Submenu label for language selection" },
+
+  "menuLanguageSystem": "System Default",
+  "@menuLanguageSystem": { "description": "Menu option to follow system locale" },
+
+  "menuAbout": "About",
+  "@menuAbout": { "description": "Menu item to show the about dialog" },
+
+  "buttonTryAgain": "Try Again",
+  "@buttonTryAgain": { "description": "Button label for retrying a failed action" },
+
+  "buttonCheckForUpdates": "Check for Updates",
+  "@buttonCheckForUpdates": { "description": "Button label to check for remote updates" },
+
+  "buttonSyncChanges": "Sync Changes",
+  "@buttonSyncChanges": { "description": "Button label to sync (pull) changes" },
+
+  "buttonViewChanges": "View Changes",
+  "@buttonViewChanges": { "description": "Button label to open the diff viewer" },
+
+  "buttonOpenRepository": "Open Repository",
+  "@buttonOpenRepository": { "description": "Button label to open/add a repository folder" },
+
+  "buttonCancel": "Cancel",
+  "@buttonCancel": { "description": "Cancel button label for dialogs" },
+
+  "buttonRemove": "Remove",
+  "@buttonRemove": { "description": "Remove button label for dialogs" },
+
+  "labelRepository": "Repository",
+  "@labelRepository": { "description": "Repository card title on the dashboard" },
+
+  "labelBranch": "Branch: {branchName}",
+  "@labelBranch": {
+    "description": "Branch label with current branch name",
+    "placeholders": {
+      "branchName": { "type": "String", "example": "main" }
+    }
+  },
+
+  "labelChangedFiles": "Changed Files",
+  "@labelChangedFiles": { "description": "Changed files card title on the dashboard" },
+
+  "labelLocalChanges": "Local Changes",
+  "@labelLocalChanges": { "description": "Title for the local changes / diff viewer panel" },
+
+  "labelIncomingUpdates": "Incoming Updates",
+  "@labelIncomingUpdates": { "description": "Title for the incoming commits panel" },
+
+  "labelExplorer": "EXPLORER",
+  "@labelExplorer": { "description": "Section header for the file explorer" },
+
+  "labelRepositories": "REPOSITORIES",
+  "@labelRepositories": { "description": "Section header for the repository switcher" },
+
+  "labelNoIncomingUpdates": "No Incoming Updates",
+  "@labelNoIncomingUpdates": { "description": "Button label when there are no incoming updates" },
+
+  "labelIncomingUpdatesCount": "Incoming Updates ({count})",
+  "@labelIncomingUpdatesCount": {
+    "description": "Button label showing incoming updates count",
+    "placeholders": {
+      "count": { "type": "int", "example": "3" }
+    }
+  },
+
+  "messageNoRepositorySelected": "No repository selected",
+  "@messageNoRepositorySelected": { "description": "Message when no repository is selected" },
+
+  "messageAddRepositoryHint": "Add a repository from the File menu to get started.",
+  "@messageAddRepositoryHint": { "description": "Hint message on empty dashboard" },
+
+  "messageAddRepositoryToStart": "Add a repository to get started",
+  "@messageAddRepositoryToStart": { "description": "Sidebar message when no repositories added" },
+
+  "messageSuccessfullyCheckedForUpdates": "Successfully checked for updates.",
+  "@messageSuccessfullyCheckedForUpdates": { "description": "Snackbar message after successful fetch" },
+
+  "messageConflictsDetected": "Conflicts detected — please resolve before continuing",
+  "@messageConflictsDetected": { "description": "Warning when merge conflicts are detected" },
+
+  "messageNoLocalChanges": "No local changes",
+  "@messageNoLocalChanges": { "description": "Title when working tree is clean" },
+
+  "messageWorkingTreeClean": "Your working tree is clean.",
+  "@messageWorkingTreeClean": { "description": "Subtitle when working tree is clean" },
+
+  "messageNoIncomingUpdates": "No incoming updates",
+  "@messageNoIncomingUpdates": { "description": "Title when there are no incoming commits" },
+
+  "messageBranchUpToDate": "Your branch is up to date with the remote.",
+  "@messageBranchUpToDate": { "description": "Subtitle when branch is up to date" },
+
+  "messageWelcome": "Welcome to GitFlowy",
+  "@messageWelcome": { "description": "Welcome screen title" },
+
+  "messageOpenFolderHint": "Open a folder that contains a Git project to get started.",
+  "@messageOpenFolderHint": { "description": "Welcome screen subtitle" },
+
+  "messageSomethingWentWrong": "Something went wrong",
+  "@messageSomethingWentWrong": { "description": "Generic error title" },
+
+  "messageBinaryFile": "Binary file — cannot display changes",
+  "@messageBinaryFile": { "description": "Message shown when a diff file is binary" },
+
+  "messageSelectFileToView": "Select a file to view",
+  "@messageSelectFileToView": { "description": "Empty state for file viewer panel" },
+
+  "messageEmptyDirectory": "Empty directory",
+  "@messageEmptyDirectory": { "description": "Message when a folder has no files" },
+
+  "messageErrorLoading": "Error loading",
+  "@messageErrorLoading": { "description": "Message when folder children fail to load" },
+
+  "messageNoRepositories": "No repositories",
+  "@messageNoRepositories": { "description": "Message when workspace has no repositories" },
+
+  "filesChangedCount": "{count, plural, one{1 file changed} other{{count} files changed}}",
+  "@filesChangedCount": {
+    "description": "Number of files changed in the diff view",
+    "placeholders": {
+      "count": { "type": "int", "example": "3" }
+    }
+  },
+
+  "fileCount": "{count, plural, one{1 file} other{{count} files}}",
+  "@fileCount": {
+    "description": "File count label on the changed files card",
+    "placeholders": {
+      "count": { "type": "int", "example": "5" }
+    }
+  },
+
+  "updatesAvailableCount": "{count, plural, one{1 update available from the remote} other{{count} updates available from the remote}}",
+  "@updatesAvailableCount": {
+    "description": "Number of incoming updates from the remote",
+    "placeholders": {
+      "count": { "type": "int", "example": "3" }
+    }
+  },
+
+  "commitCount": "{count, plural, one{1 commit} other{{count} commits}}",
+  "@commitCount": {
+    "description": "Pluralized commit count",
+    "placeholders": {
+      "count": { "type": "int", "example": "5" }
+    }
+  },
+
+  "commitsBehind": "Your branch is behind by {count} {count, plural, one{commit} other{commits}}",
+  "@commitsBehind": {
+    "description": "Message when branch is behind remote",
+    "placeholders": {
+      "count": { "type": "int", "example": "3" }
+    }
+  },
+
+  "dialogSelectGitFolder": "Select a Git repository folder",
+  "@dialogSelectGitFolder": { "description": "Title for the file picker dialog" },
+
+  "dialogRemoveRepositoryTitle": "Remove Repository",
+  "@dialogRemoveRepositoryTitle": { "description": "Title for the remove repository confirmation dialog" },
+
+  "dialogRemoveRepositoryContent": "Remove \"{name}\" from your workspace?\nThis will not delete any files on disk.",
+  "@dialogRemoveRepositoryContent": {
+    "description": "Content of the remove repository confirmation dialog",
+    "placeholders": {
+      "name": { "type": "String", "example": "my-project" }
+    }
+  },
+
+  "errorNotGitRepository": "This folder is not a Git project. Please select a folder that contains a Git repository.",
+  "@errorNotGitRepository": { "description": "Error when selected folder is not a Git repository" },
+
+  "tooltipRefresh": "Refresh",
+  "@tooltipRefresh": { "description": "Tooltip for refresh buttons" },
+
+  "tooltipBackToDashboard": "Back to Dashboard",
+  "@tooltipBackToDashboard": { "description": "Tooltip for the back to dashboard button" }
+}

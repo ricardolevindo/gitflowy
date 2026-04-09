@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gitflowy/domain/entities/file_node.dart';
+import 'package:gitflowy/l10n/generated/app_localizations.dart';
 import 'package:gitflowy/presentation/providers/repository_providers.dart';
 
 /// Sidebar file explorer with lazy-loading tree view.
@@ -21,7 +22,7 @@ class FileExplorer extends ConsumerWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
           child: Text(
-            'EXPLORER',
+            AppLocalizations.of(context).labelExplorer,
             style: theme.textTheme.labelSmall?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
               fontWeight: FontWeight.w700,
@@ -51,7 +52,7 @@ class FileExplorer extends ConsumerWidget {
                 return Padding(
                   padding: const EdgeInsets.all(12),
                   child: Text(
-                    'Empty directory',
+                    AppLocalizations.of(context).messageEmptyDirectory,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
@@ -220,7 +221,7 @@ class _FolderChildren extends ConsumerWidget {
       error: (error, _) => Padding(
         padding: EdgeInsets.only(left: 24.0 + depth * 16.0),
         child: Text(
-          'Error loading',
+          AppLocalizations.of(context).messageErrorLoading,
           style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 color: Theme.of(context).colorScheme.error,
               ),

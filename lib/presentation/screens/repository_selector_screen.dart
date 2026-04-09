@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:gitflowy/l10n/generated/app_localizations.dart';
 import 'package:gitflowy/presentation/providers/repository_providers.dart';
 
 /// Legacy screen for initial repository selection.
@@ -32,14 +33,14 @@ class RepositorySelectorScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: 24),
                 Text(
-                  'Welcome to GitFlowy',
+                  AppLocalizations.of(context).messageWelcome,
                   style: theme.textTheme.headlineSmall?.copyWith(
                     fontWeight: FontWeight.w600,
                   ),
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'Open a folder that contains a Git project to get started.',
+                  AppLocalizations.of(context).messageOpenFolderHint,
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyLarge?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
@@ -49,7 +50,7 @@ class RepositorySelectorScreen extends ConsumerWidget {
                 FilledButton.icon(
                   onPressed: () => _pickRepository(context, ref),
                   icon: const Icon(Icons.folder_open),
-                  label: const Text('Open Repository'),
+                  label: Text(AppLocalizations.of(context).buttonOpenRepository),
                   style: FilledButton.styleFrom(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 32,
@@ -67,7 +68,7 @@ class RepositorySelectorScreen extends ConsumerWidget {
 
   Future<void> _pickRepository(BuildContext context, WidgetRef ref) async {
     final result = await FilePicker.platform.getDirectoryPath(
-      dialogTitle: 'Select a Git repository folder',
+      dialogTitle: AppLocalizations.of(context).dialogSelectGitFolder,
     );
 
     if (result == null || !context.mounted) return;
@@ -77,9 +78,8 @@ class RepositorySelectorScreen extends ConsumerWidget {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text(
-            'This folder is not a Git project. '
-            'Please select a folder that contains a Git repository.',
+          content: Text(
+            AppLocalizations.of(context).errorNotGitRepository,
           ),
           behavior: SnackBarBehavior.floating,
           backgroundColor: Theme.of(context).colorScheme.error,
