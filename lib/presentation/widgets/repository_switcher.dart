@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:gitflowy/l10n/generated/app_localizations.dart';
 import 'package:gitflowy/presentation/providers/repository_providers.dart';
 
 /// Dropdown/list showing all repositories in the workspace.
@@ -18,7 +19,7 @@ class RepositorySwitcher extends ConsumerWidget {
       return Padding(
         padding: const EdgeInsets.all(12),
         child: Text(
-          'No repositories',
+          AppLocalizations.of(context).messageNoRepositories,
           style: theme.textTheme.bodySmall?.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
           ),
@@ -32,7 +33,7 @@ class RepositorySwitcher extends ConsumerWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
           child: Text(
-            'REPOSITORIES',
+            AppLocalizations.of(context).labelRepositories,
             style: theme.textTheme.labelSmall?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
               fontWeight: FontWeight.w700,

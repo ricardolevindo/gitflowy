@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:gitflowy/l10n/generated/app_localizations.dart';
 import 'package:gitflowy/presentation/providers/repository_providers.dart';
 import 'package:gitflowy/presentation/widgets/diff_view.dart';
 
@@ -27,12 +28,12 @@ class DiffViewerPanel extends ConsumerWidget {
             children: [
               const Icon(Icons.difference_outlined, size: 18),
               const SizedBox(width: 8),
-              Text('Local Changes',
+              Text(AppLocalizations.of(context).labelLocalChanges,
                   style: theme.textTheme.titleSmall),
               const Spacer(),
               IconButton(
                 icon: const Icon(Icons.refresh, size: 18),
-                tooltip: 'Refresh',
+                tooltip: AppLocalizations.of(context).tooltipRefresh,
                 onPressed: () => ref.invalidate(diffProvider),
                 padding: EdgeInsets.zero,
                 constraints:
@@ -40,7 +41,7 @@ class DiffViewerPanel extends ConsumerWidget {
               ),
               IconButton(
                 icon: const Icon(Icons.close, size: 18),
-                tooltip: 'Back to Dashboard',
+                tooltip: AppLocalizations.of(context).tooltipBackToDashboard,
                 onPressed: () => ref.read(activePanelProvider.notifier).state =
                     ContentPanel.dashboard,
                 padding: EdgeInsets.zero,
@@ -68,7 +69,7 @@ class DiffViewerPanel extends ConsumerWidget {
                     FilledButton.icon(
                       onPressed: () => ref.invalidate(diffProvider),
                       icon: const Icon(Icons.refresh),
-                      label: const Text('Try Again'),
+                      label: Text(AppLocalizations.of(context).buttonTryAgain),
                     ),
                   ],
                 ),
@@ -83,11 +84,11 @@ class DiffViewerPanel extends ConsumerWidget {
                       Icon(Icons.check_circle_outline,
                           size: 48, color: Colors.green.shade700),
                       const SizedBox(height: 16),
-                      Text('No local changes',
+                      Text(AppLocalizations.of(context).messageNoLocalChanges,
                           style: theme.textTheme.titleMedium),
                       const SizedBox(height: 8),
                       Text(
-                        'Your working tree is clean.',
+                        AppLocalizations.of(context).messageWorkingTreeClean,
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
@@ -110,7 +111,7 @@ class DiffViewerPanel extends ConsumerWidget {
                           child: Row(
                             children: [
                               Text(
-                                '${diff.files.length} file(s) changed',
+                                AppLocalizations.of(context).filesChangedCount(diff.files.length),
                                 style:
                                     theme.textTheme.bodySmall?.copyWith(
                                   color:

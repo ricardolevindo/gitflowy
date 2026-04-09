@@ -1,0 +1,76 @@
+{
+  "@@locale": "pt",
+
+  "appTitle": "GitFlowy",
+  "appDescription": "Um cliente Git desktop simples e seguro para desenvolvedores que querem clareza sem complexidade.",
+  "appVersion": "1.1.0",
+
+  "menuFile": "Arquivo",
+  "menuRepository": "Repositório",
+  "menuView": "Visualizar",
+  "menuHelp": "Ajuda",
+  "menuAddRepository": "Adicionar Repositório",
+  "menuRemoveRepository": "Remover Repositório",
+  "menuExit": "Sair",
+  "menuFetch": "Buscar",
+  "menuPullSafePull": "Pull (Pull Seguro)",
+  "menuRefresh": "Atualizar",
+  "menuToggleExplorer": "Alternar Explorador",
+  "menuToggleChanges": "Alternar Alterações",
+
+  "menuLanguage": "Idioma",
+  "menuLanguageSystem": "Padrão do Sistema",
+
+  "menuAbout": "Sobre",
+
+  "buttonTryAgain": "Tentar Novamente",
+  "buttonCheckForUpdates": "Verificar Atualizações",
+  "buttonSyncChanges": "Sincronizar Alterações",
+  "buttonViewChanges": "Ver Alterações",
+  "buttonOpenRepository": "Abrir Repositório",
+  "buttonCancel": "Cancelar",
+  "buttonRemove": "Remover",
+
+  "labelRepository": "Repositório",
+  "labelBranch": "Branch: {branchName}",
+  "labelChangedFiles": "Arquivos Alterados",
+  "labelLocalChanges": "Alterações Locais",
+  "labelIncomingUpdates": "Atualizações Recebidas",
+  "labelExplorer": "EXPLORADOR",
+  "labelRepositories": "REPOSITÓRIOS",
+  "labelNoIncomingUpdates": "Sem Atualizações Recebidas",
+  "labelIncomingUpdatesCount": "Atualizações Recebidas ({count})",
+
+  "messageNoRepositorySelected": "Nenhum repositório selecionado",
+  "messageAddRepositoryHint": "Adicione um repositório pelo menu Arquivo para começar.",
+  "messageAddRepositoryToStart": "Adicione um repositório para começar",
+  "messageSuccessfullyCheckedForUpdates": "Verificação de atualizações concluída com sucesso.",
+  "messageConflictsDetected": "Conflitos detectados — resolva antes de continuar",
+  "messageNoLocalChanges": "Sem alterações locais",
+  "messageWorkingTreeClean": "Sua árvore de trabalho está limpa.",
+  "messageNoIncomingUpdates": "Sem atualizações recebidas",
+  "messageBranchUpToDate": "Sua branch está atualizada com o remoto.",
+  "messageWelcome": "Bem-vindo ao GitFlowy",
+  "messageOpenFolderHint": "Abra uma pasta que contenha um projeto Git para começar.",
+  "messageSomethingWentWrong": "Algo deu errado",
+  "messageBinaryFile": "Arquivo binário — não é possível exibir alterações",
+  "messageSelectFileToView": "Selecione um arquivo para visualizar",
+  "messageEmptyDirectory": "Diretório vazio",
+  "messageErrorLoading": "Erro ao carregar",
+  "messageNoRepositories": "Sem repositórios",
+
+  "filesChangedCount": "{count, plural, one{1 arquivo alterado} other{{count} arquivos alterados}}",
+  "fileCount": "{count, plural, one{1 arquivo} other{{count} arquivos}}",
+  "updatesAvailableCount": "{count, plural, one{1 atualização disponível do remoto} other{{count} atualizações disponíveis do remoto}}",
+  "commitCount": "{count, plural, one{1 commit} other{{count} commits}}",
+  "commitsBehind": "Sua branch está {count} {count, plural, one{commit} other{commits}} atrás",
+
+  "dialogSelectGitFolder": "Selecionar pasta de repositório Git",
+  "dialogRemoveRepositoryTitle": "Remover Repositório",
+  "dialogRemoveRepositoryContent": "Remover \"{name}\" do seu workspace?\nIsso não excluirá nenhum arquivo do disco.",
+
+  "errorNotGitRepository": "Esta pasta não é um projeto Git. Selecione uma pasta que contenha um repositório Git.",
+
+  "tooltipRefresh": "Atualizar",
+  "tooltipBackToDashboard": "Voltar ao Painel"
+}

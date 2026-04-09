@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gitflowy/application/add_repository.dart';
@@ -248,6 +249,11 @@ final explorerVisibleProvider = StateProvider<bool>((_) => true);
 
 /// Whether the changes panel is visible in the sidebar.
 final changesVisibleProvider = StateProvider<bool>((_) => false);
+
+/// The user-selected locale override.
+///
+/// When `null`, the app follows the system locale.
+final localeProvider = StateProvider<Locale?>((_) => null);
 
 // ---------------------------------------------------------------------------
 // Action providers (for operations that return results)
