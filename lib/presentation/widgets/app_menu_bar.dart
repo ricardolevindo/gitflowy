@@ -11,6 +11,16 @@ import 'package:gitflowy/presentation/providers/repository_providers.dart';
 class AppMenuBar extends ConsumerWidget {
   const AppMenuBar({super.key, required this.child});
 
+  /// Supported languages sorted alphabetically by display name.
+  static const _supportedLanguages = [
+    (locale: Locale('de'), label: 'Deutsch'),
+    (locale: Locale('en'), label: 'English'),
+    (locale: Locale('es'), label: 'Español'),
+    (locale: Locale('fr'), label: 'Français'),
+    (locale: Locale('it'), label: 'Italiano'),
+    (locale: Locale('pt'), label: 'Português (Brasil)'),
+  ];
+
   final Widget child;
 
   @override
@@ -136,22 +146,15 @@ class AppMenuBar extends ConsumerWidget {
                   : const SizedBox(width: 16),
               child: Text(l10n.menuLanguageSystem),
             ),
-            MenuItemButton(
-              onPressed: () =>
-                  ref.read(localeProvider.notifier).state = const Locale('en'),
-              leadingIcon: currentLocale?.languageCode == 'en'
-                  ? const Icon(Icons.check, size: 16)
-                  : const SizedBox(width: 16),
-              child: const Text('English'),
-            ),
-            MenuItemButton(
-              onPressed: () =>
-                  ref.read(localeProvider.notifier).state = const Locale('pt'),
-              leadingIcon: currentLocale?.languageCode == 'pt'
-                  ? const Icon(Icons.check, size: 16)
-                  : const SizedBox(width: 16),
-              child: const Text('Português (Brasil)'),
-            ),
+            for (final lang in _supportedLanguages)
+              MenuItemButton(
+                onPressed: () =>
+                    ref.read(localeProvider.notifier).state = lang.locale,
+                leadingIcon: currentLocale?.languageCode == lang.locale.languageCode
+                    ? const Icon(Icons.check, size: 16)
+                    : const SizedBox(width: 16),
+                child: Text(lang.label),
+              ),
           ],
           child: Text(l10n.menuLanguage),
         ),
